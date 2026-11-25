@@ -27,6 +27,8 @@ function markIfLoaded(img: HTMLImageElement | null) {
  */
 export function ProjectCard({ project, eager = false, onOpen }: ProjectCardProps) {
   const [cover] = project.images
+  // A live app or store listing, so it can be tried straight from the row without opening the pop-up.
+  const tryLink = project.links.find((link) => link.label !== 'GitHub')
 
   return (
     <article className={styles.row}>
@@ -64,6 +66,12 @@ export function ProjectCard({ project, eager = false, onOpen }: ProjectCardProps
         </h3>
         <p className={styles.summary}>{project.summary}</p>
         <p className={styles.tags}>{project.tags.join(', ')}</p>
+        {tryLink && (
+          <a href={tryLink.href} className={styles.try} target="_blank" rel="noreferrer">
+            {tryLink.label}
+            <Icon name="arrowUpRight" size={14} />
+          </a>
+        )}
       </div>
     </article>
   )

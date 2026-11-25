@@ -124,6 +124,30 @@
   color: var(--color-text-muted);
 }
 
+/* Sits above the row's stretched click area, so it opens the app instead of the pop-up. */
+.try {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.try svg {
+  color: var(--color-text-muted);
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
 .arrow {
   flex-shrink: 0;
   color: var(--color-text-muted);
@@ -135,6 +159,16 @@
 /* The arrow nudge is the only hover cue. Mouse only, so it doesn't stick after a tap on a phone. */
 @media (hover: hover) and (pointer: fine) {
   .row:hover .arrow {
+    color: var(--color-text);
+    translate: 2px -2px;
+  }
+
+  .try:hover {
+    border-color: var(--color-text-muted);
+    background: var(--color-surface);
+  }
+
+  .try:hover svg {
     color: var(--color-text);
     translate: 2px -2px;
   }
