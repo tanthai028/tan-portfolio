@@ -135,43 +135,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'resumatch',
-    title: 'Resumatch',
-    kind: 'Chrome extension',
-    summary: 'Reads a job posting and tells me which of my résumés to send.',
-    date: 'Nov 2026',
-    swatch: 'var(--swatch-anew)',
-    tags: ['JavaScript', 'Chrome MV3', 'Node'],
-    images: [
-      {
-        src: '/projects/resumatch-popup-dark.webp',
-        alt: 'Resumatch popup for a sample posting: "Use Software" with a high match, and scores for all four résumés',
-        width: 704,
-        height: 708,
-      },
-      {
-        src: '/projects/resumatch-popup.webp',
-        alt: 'The same popup in light mode',
-        width: 704,
-        height: 720,
-      },
-    ],
-    problem:
-      'I keep four résumés for different kinds of roles. Picking one for each posting, and catching dealbreakers buried in the requirements, slowed down every application.',
-    approach: [
-      'Highlight a posting and the popup scores each résumé on weighted keywords, synonyms and title matches.',
-      'It flags years of experience, senior titles, missing required tools and clearance. Lines marked "preferred" are ignored.',
-      'If nothing fits well, one button copies a prompt and opens Claude to tailor a version.',
-      'Every application goes into a log with its status, notes and follow-up reminders. Duplicates get caught, and the log exports to CSV.',
-    ],
-    outcome: [
-      'The weights and keyword lists live in one config file, so tuning it never touches code.',
-      'A Node script runs saved postings through the scorer and prints why each résumé won or lost.',
-    ],
-    stack: ['JavaScript', 'Chrome Manifest V3', 'chrome.storage', 'Node.js'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tanthai028/Resumatch#readme' }],
-  },
-  {
     slug: 'tubescript',
     title: 'TubeScript',
     kind: 'Chrome extension',
